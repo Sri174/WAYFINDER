@@ -3,20 +3,35 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: NAVIGRO AI - Supermarket Navigation & Shopping Assistant API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: products
+    description: Product catalog and search
+  - name: categories
+    description: Product categories
+  - name: cart
+    description: Shopping cart operations
+  - name: shoppingLists
+    description: Shopping list management
+  - name: missions
+    description: Smart shopping missions
+  - name: store
+    description: Store map and navigation
+  - name: insights
+    description: Store analytics and insights
+  - name: gemini
+    description: Gemini AI chat and image operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +39,639 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── Products ────────────────────────────────────────────────────────────────
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List / search products
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+          description: Full-text search query
+        - name: categoryId
+          in: query
+          schema:
+            type: integer
+          description: Filter by category
+        - name: aisle
+          in: query
+          schema:
+            type: string
+          description: Filter by aisle code
+        - name: inStock
+          in: query
+          schema:
+            type: boolean
+          description: Filter by stock availability
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/featured:
+    get:
+      operationId: getFeaturedProducts
+      tags: [products]
+      summary: Get featured / on-offer products
+      responses:
+        "200":
+          description: Featured products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /products/trending:
+    get:
+      operationId: getTrendingProducts
+      tags: [products]
+      summary: Get trending products
+      responses:
+        "200":
+          description: Trending products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get a product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  # ── Categories ──────────────────────────────────────────────────────────────
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List all product categories
+      responses:
+        "200":
+          description: Categories list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  # ── Cart ────────────────────────────────────────────────────────────────────
+  /cart:
+    get:
+      operationId: getCart
+      tags: [cart]
+      summary: Get current cart
+      responses:
+        "200":
+          description: Cart with items
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+
+  /cart/items:
+    post:
+      operationId: addCartItem
+      tags: [cart]
+      summary: Add item to cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CartItemInput"
+      responses:
+        "201":
+          description: Cart item added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CartItem"
+
+  /cart/items/{id}:
+    patch:
+      operationId: updateCartItem
+      tags: [cart]
+      summary: Update cart item quantity
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CartItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CartItem"
+    delete:
+      operationId: removeCartItem
+      tags: [cart]
+      summary: Remove item from cart
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Removed
+
+  /cart/clear:
+    delete:
+      operationId: clearCart
+      tags: [cart]
+      summary: Clear the entire cart
+      responses:
+        "204":
+          description: Cleared
+
+  # ── Shopping Lists ──────────────────────────────────────────────────────────
+  /shopping-lists:
+    get:
+      operationId: listShoppingLists
+      tags: [shoppingLists]
+      summary: List all shopping lists
+      responses:
+        "200":
+          description: Shopping lists
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ShoppingList"
+    post:
+      operationId: createShoppingList
+      tags: [shoppingLists]
+      summary: Create a shopping list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShoppingListInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShoppingList"
+
+  /shopping-lists/{id}:
+    get:
+      operationId: getShoppingList
+      tags: [shoppingLists]
+      summary: Get shopping list with items
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Shopping list with items
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShoppingListWithItems"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deleteShoppingList
+      tags: [shoppingLists]
+      summary: Delete a shopping list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /shopping-lists/{id}/items:
+    post:
+      operationId: addShoppingListItem
+      tags: [shoppingLists]
+      summary: Add item to shopping list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShoppingListItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShoppingListItem"
+
+  /shopping-lists/{id}/items/{itemId}:
+    patch:
+      operationId: updateShoppingListItem
+      tags: [shoppingLists]
+      summary: Update shopping list item (check off, etc.)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShoppingListItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShoppingListItem"
+    delete:
+      operationId: deleteShoppingListItem
+      tags: [shoppingLists]
+      summary: Delete item from shopping list
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Missions ────────────────────────────────────────────────────────────────
+  /missions:
+    get:
+      operationId: listMissions
+      tags: [missions]
+      summary: List all shopping missions
+      responses:
+        "200":
+          description: Missions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Mission"
+    post:
+      operationId: createMission
+      tags: [missions]
+      summary: Create a smart shopping mission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MissionInput"
+      responses:
+        "201":
+          description: Created mission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mission"
+
+  /missions/{id}:
+    get:
+      operationId: getMission
+      tags: [missions]
+      summary: Get mission with items
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Mission with items
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissionWithItems"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deleteMission
+      tags: [missions]
+      summary: Delete a mission
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── Store / Navigation ──────────────────────────────────────────────────────
+  /store/sections:
+    get:
+      operationId: listStoreSections
+      tags: [store]
+      summary: List store sections / aisles
+      responses:
+        "200":
+          description: Store sections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StoreSection"
+
+  /store/navigate:
+    post:
+      operationId: getNavigationRoute
+      tags: [store]
+      summary: Generate optimal shopping route for a list of products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NavigationRequest"
+      responses:
+        "200":
+          description: Ordered navigation route
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NavigationRoute"
+
+  # ── Insights ────────────────────────────────────────────────────────────────
+  /insights/summary:
+    get:
+      operationId: getStoreSummary
+      tags: [insights]
+      summary: Store-level summary stats
+      responses:
+        "200":
+          description: Summary statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreSummary"
+
+  /insights/popular-aisles:
+    get:
+      operationId: getPopularAisles
+      tags: [insights]
+      summary: Most-visited aisles
+      responses:
+        "200":
+          description: Popular aisles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AisleInsight"
+
+  # ── Gemini AI ────────────────────────────────────────────────────────────────
+  /gemini/conversations:
+    get:
+      operationId: listGeminiConversations
+      tags: [gemini]
+      summary: List all conversations
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GeminiConversation"
+    post:
+      operationId: createGeminiConversation
+      tags: [gemini]
+      summary: Create a new conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeminiConversationInput"
+      responses:
+        "201":
+          description: Created conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiConversation"
+
+  /gemini/conversations/{id}:
+    get:
+      operationId: getGeminiConversation
+      tags: [gemini]
+      summary: Get conversation with messages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversation with messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiConversationWithMessages"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiError"
+    delete:
+      operationId: deleteGeminiConversation
+      tags: [gemini]
+      summary: Delete a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiError"
+
+  /gemini/conversations/{id}/messages:
+    get:
+      operationId: listGeminiMessages
+      tags: [gemini]
+      summary: List messages in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GeminiMessage"
+    post:
+      operationId: sendGeminiMessage
+      tags: [gemini]
+      summary: Send a message and receive an AI response (SSE stream)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeminiMessageInput"
+      responses:
+        "200":
+          description: SSE stream of assistant response chunks
+          content:
+            text/event-stream: {}
+
+  /gemini/generate-image:
+    post:
+      operationId: generateGeminiImage
+      tags: [gemini]
+      summary: Generate an image from a text prompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeminiImageInput"
+      responses:
+        "200":
+          description: Generated image data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeminiImageOutput"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +682,654 @@ components:
       required:
         - status
 
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    # ── Products ──────────────────────────────────────────────────────────────
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        price:
+          type: number
+        originalPrice:
+          type: ["number", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        categoryId:
+          type: integer
+        categoryName:
+          type: ["string", "null"]
+        aisle:
+          type: string
+        section:
+          type: ["string", "null"]
+        shelf:
+          type: ["string", "null"]
+        inStock:
+          type: boolean
+        stockCount:
+          type: integer
+        isOnOffer:
+          type: boolean
+        offerLabel:
+          type: ["string", "null"]
+        isTrending:
+          type: boolean
+        nutritionInfo:
+          type: ["string", "null"]
+        tags:
+          type: ["string", "null"]
+        barcode:
+          type: ["string", "null"]
+        brand:
+          type: ["string", "null"]
+        weight:
+          type: ["string", "null"]
+        calories:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - price
+        - categoryId
+        - aisle
+        - inStock
+        - stockCount
+        - isOnOffer
+        - isTrending
+        - createdAt
+
+    ProductInput:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        originalPrice:
+          type: number
+        imageUrl:
+          type: string
+        categoryId:
+          type: integer
+        aisle:
+          type: string
+        section:
+          type: string
+        shelf:
+          type: string
+        inStock:
+          type: boolean
+        stockCount:
+          type: integer
+        isOnOffer:
+          type: boolean
+        offerLabel:
+          type: string
+        isTrending:
+          type: boolean
+        nutritionInfo:
+          type: string
+        tags:
+          type: string
+        barcode:
+          type: string
+        brand:
+          type: string
+        weight:
+          type: string
+        calories:
+          type: integer
+      required:
+        - name
+        - price
+        - categoryId
+        - aisle
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        icon:
+          type: ["string", "null"]
+        color:
+          type: ["string", "null"]
+        productCount:
+          type: integer
+      required:
+        - id
+        - name
+        - productCount
+
+    # ── Cart ──────────────────────────────────────────────────────────────────
+    Cart:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartItem"
+        totalItems:
+          type: integer
+        totalPrice:
+          type: number
+        budget:
+          type: ["number", "null"]
+        savings:
+          type: number
+      required:
+        - items
+        - totalItems
+        - totalPrice
+        - savings
+
+    CartItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        productName:
+          type: string
+        productImage:
+          type: ["string", "null"]
+        price:
+          type: number
+        quantity:
+          type: integer
+        aisle:
+          type: string
+        isChecked:
+          type: boolean
+      required:
+        - id
+        - productId
+        - productName
+        - price
+        - quantity
+        - aisle
+        - isChecked
+
+    CartItemInput:
+      type: object
+      properties:
+        productId:
+          type: integer
+        quantity:
+          type: integer
+      required:
+        - productId
+        - quantity
+
+    CartItemUpdate:
+      type: object
+      properties:
+        quantity:
+          type: integer
+        isChecked:
+          type: boolean
+
+    # ── Shopping Lists ────────────────────────────────────────────────────────
+    ShoppingList:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        itemCount:
+          type: integer
+        checkedCount:
+          type: integer
+        estimatedTotal:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - itemCount
+        - checkedCount
+        - estimatedTotal
+        - createdAt
+
+    ShoppingListWithItems:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShoppingListItem"
+        estimatedTotal:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - items
+        - estimatedTotal
+        - createdAt
+
+    ShoppingListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        listId:
+          type: integer
+        productId:
+          type: ["integer", "null"]
+        name:
+          type: string
+        quantity:
+          type: integer
+        isChecked:
+          type: boolean
+        price:
+          type: ["number", "null"]
+        aisle:
+          type: ["string", "null"]
+      required:
+        - id
+        - listId
+        - name
+        - quantity
+        - isChecked
+
+    ShoppingListInput:
+      type: object
+      properties:
+        name:
+          type: string
+      required:
+        - name
+
+    ShoppingListItemInput:
+      type: object
+      properties:
+        productId:
+          type: integer
+        name:
+          type: string
+        quantity:
+          type: integer
+      required:
+        - name
+        - quantity
+
+    ShoppingListItemUpdate:
+      type: object
+      properties:
+        isChecked:
+          type: boolean
+        quantity:
+          type: integer
+
+    # ── Missions ──────────────────────────────────────────────────────────────
+    Mission:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        description:
+          type: ["string", "null"]
+        budget:
+          type: ["number", "null"]
+        status:
+          type: string
+        itemCount:
+          type: integer
+        estimatedTotal:
+          type: number
+        estimatedDuration:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - type
+        - status
+        - itemCount
+        - estimatedTotal
+        - createdAt
+
+    MissionInput:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        description:
+          type: string
+        budget:
+          type: number
+      required:
+        - name
+        - type
+
+    MissionWithItems:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        description:
+          type: ["string", "null"]
+        budget:
+          type: ["number", "null"]
+        status:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/MissionItem"
+        estimatedTotal:
+          type: number
+        estimatedDuration:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - type
+        - status
+        - items
+        - estimatedTotal
+        - createdAt
+
+    MissionItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        missionId:
+          type: integer
+        productId:
+          type: ["integer", "null"]
+        name:
+          type: string
+        quantity:
+          type: integer
+        isChecked:
+          type: boolean
+        price:
+          type: ["number", "null"]
+        aisle:
+          type: ["string", "null"]
+        priority:
+          type: integer
+      required:
+        - id
+        - missionId
+        - name
+        - quantity
+        - isChecked
+        - priority
+
+    # ── Store / Navigation ────────────────────────────────────────────────────
+    StoreSection:
+      type: object
+      properties:
+        id:
+          type: integer
+        aisle:
+          type: string
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        x:
+          type: number
+        y:
+          type: number
+        width:
+          type: number
+        height:
+          type: number
+        color:
+          type: ["string", "null"]
+        productCount:
+          type: integer
+      required:
+        - id
+        - aisle
+        - name
+        - x
+        - y
+        - width
+        - height
+        - productCount
+
+    NavigationRequest:
+      type: object
+      properties:
+        productIds:
+          type: array
+          items:
+            type: integer
+        mode:
+          type: string
+          enum: [fastest, aisle_order, budget_first]
+      required:
+        - productIds
+
+    NavigationRoute:
+      type: object
+      properties:
+        stops:
+          type: array
+          items:
+            $ref: "#/components/schemas/NavigationStop"
+        totalAisles:
+          type: integer
+        estimatedMinutes:
+          type: integer
+      required:
+        - stops
+        - totalAisles
+        - estimatedMinutes
+
+    NavigationStop:
+      type: object
+      properties:
+        aisle:
+          type: string
+        aisleName:
+          type: string
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        order:
+          type: integer
+      required:
+        - aisle
+        - aisleName
+        - products
+        - order
+
+    # ── Insights ──────────────────────────────────────────────────────────────
+    StoreSummary:
+      type: object
+      properties:
+        totalProducts:
+          type: integer
+        inStockProducts:
+          type: integer
+        totalCategories:
+          type: integer
+        productsOnOffer:
+          type: integer
+        avgProductPrice:
+          type: number
+        totalAisles:
+          type: integer
+        activeShoppers:
+          type: integer
+      required:
+        - totalProducts
+        - inStockProducts
+        - totalCategories
+        - productsOnOffer
+        - avgProductPrice
+        - totalAisles
+        - activeShoppers
+
+    AisleInsight:
+      type: object
+      properties:
+        aisle:
+          type: string
+        aisleName:
+          type: string
+        visitCount:
+          type: integer
+        productCount:
+          type: integer
+        avgDwellSeconds:
+          type: integer
+      required:
+        - aisle
+        - aisleName
+        - visitCount
+        - productCount
+        - avgDwellSeconds
+
+    # ── Gemini ────────────────────────────────────────────────────────────────
+    GeminiConversation:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - createdAt
+
+    GeminiMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        role:
+          type: string
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - conversationId
+        - role
+        - content
+        - createdAt
+
+    GeminiConversationInput:
+      type: object
+      properties:
+        title:
+          type: string
+      required:
+        - title
+
+    GeminiMessageInput:
+      type: object
+      properties:
+        content:
+          type: string
+      required:
+        - content
+
+    GeminiConversationWithMessages:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/GeminiMessage"
+      required:
+        - id
+        - title
+        - createdAt
+        - messages
+
+    GeminiImageInput:
+      type: object
+      properties:
+        prompt:
+          type: string
+      required:
+        - prompt
+
+    GeminiImageOutput:
+      type: object
+      properties:
+        b64_json:
+          type: string
+        mimeType:
+          type: string
+      required:
+        - b64_json
+        - mimeType
+
+    GeminiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
