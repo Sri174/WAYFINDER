@@ -1,0 +1,611 @@
+You are an elite team of:
+
+- Retail Technology Architect
+- AI Engineer
+- Product Designer
+- Computer Vision Expert
+- UX Researcher
+- Store Operations Consultant
+
+Build a world-class AI-powered supermarket navigation and shopping assistant platform called:
+
+"NAVIGRO AI"
+
+The platform must be significantly more advanced than traditional grocery wayfinding solutions.
+
+The goal is not only helping customers find products but completely transforming the in-store shopping experience.
+
+==================================================
+CORE CONCEPT
+==================================================
+
+Think:
+
+Google Maps
++
+ChatGPT
++
+Amazon Recommendations
++
+Tesla UI
++
+Apple Design
+
+inside a supermarket.
+
+The platform should feel futuristic, premium, intelligent, and interactive.
+
+==================================================
+PROBLEM
+==================================================
+
+Customers struggle with:
+
+- Finding products
+- Large supermarkets
+- Time wastage
+- Missing items
+- Comparing alternatives
+- Finding offers
+- Shopping efficiently
+- Understanding store layouts
+
+==================================================
+SOLUTION
+==================================================
+
+Create an AI shopping copilot.
+
+Users can:
+
+- Search products
+- Talk naturally
+- Upload shopping lists
+- Upload product photos
+- Ask recipe-based shopping queries
+- Navigate through stores
+- Get real-time recommendations
+- Receive personalized shopping guidance
+
+==================================================
+INTELLIGENT SEARCH ENGINE
+==================================================
+
+Support:
+
+Text Search
+
+Voice Search
+
+Image Search
+
+Barcode Search
+
+Natural Language Search
+
+Examples:
+
+"Find almond milk"
+
+"Show gluten free bread"
+
+"I need baby products"
+
+"Find ingredients for biryani"
+
+"Where can I find healthy snacks"
+
+==================================================
+MULTI-MODAL AI ASSISTANT
+==================================================
+
+Use Gemini.
+
+The assistant must understand:
+
+Text
+
+Voice
+
+Images
+
+Shopping Lists
+
+Receipts
+
+Store Maps
+
+The assistant behaves like an expert store guide.
+
+Example:
+
+User:
+
+I am diabetic. What snacks can I buy?
+
+AI:
+
+Analyzes products.
+
+Suggests alternatives.
+
+Shows locations.
+
+Builds shopping route.
+
+==================================================
+SMART SHOPPING MISSIONS
+==================================================
+
+Users can create missions.
+
+Example:
+
+Weekly Grocery Shopping
+
+Party Shopping
+
+Weight Loss Shopping
+
+Bodybuilding Shopping
+
+Family Shopping
+
+Baby Care Shopping
+
+Festival Shopping
+
+AI automatically generates:
+
+Shopping list
+
+Estimated cost
+
+Best route
+
+Alternative products
+
+==================================================
+DIGITAL TWIN STORE
+==================================================
+
+Create a complete 3D digital replica of the supermarket.
+
+Features:
+
+Interactive 3D Store
+
+3D Shelves
+
+Live Product Locations
+
+Zoom
+
+Rotate
+
+Walk-through Mode
+
+Store Heatmaps
+
+Store Simulation
+
+The store should feel like Google Earth inside a supermarket.
+
+==================================================
+REAL-TIME NAVIGATION
+==================================================
+
+Generate:
+
+Fastest Path
+
+Least Crowded Path
+
+Wheelchair Friendly Path
+
+Senior Citizen Friendly Path
+
+Shopping List Optimized Path
+
+Use:
+
+A* Pathfinding
+
+Indoor Positioning
+
+Computer Vision Tracking
+
+Bluetooth Beacons
+
+WiFi Positioning
+
+==================================================
+SHOPPING LIST AI
+==================================================
+
+User uploads:
+
+Photo
+
+PDF
+
+Text
+
+Voice
+
+AI automatically:
+
+Extracts products
+
+Matches inventory
+
+Optimizes route
+
+Calculates cost
+
+Suggests alternatives
+
+Detects missing items
+
+==================================================
+AI PRODUCT FINDER
+==================================================
+
+User uploads a shelf image.
+
+Use:
+
+LocateAnything
+
+Gemini Vision
+
+Grounding Models
+
+Object Detection
+
+The AI:
+
+Finds requested product
+
+Highlights exact location
+
+Shows distance
+
+Suggests route
+
+==================================================
+AUGMENTED REALITY MODE
+==================================================
+
+Camera View
+
+Overlay:
+
+Floating arrows
+
+Shelf markers
+
+Product indicators
+
+Directions
+
+Distance
+
+Recommendations
+
+Gamified navigation
+
+Like Google Maps AR navigation.
+
+==================================================
+SMART CART
+==================================================
+
+Virtual cart.
+
+Track:
+
+Collected items
+
+Remaining items
+
+Budget
+
+Calories
+
+Nutrition
+
+Weight
+
+Offers
+
+The cart updates live.
+
+==================================================
+BUDGET INTELLIGENCE
+==================================================
+
+User says:
+
+My budget is ₹3000.
+
+AI:
+
+Optimizes shopping.
+
+Suggests cheaper alternatives.
+
+Shows savings.
+
+Predicts final bill.
+
+==================================================
+HEALTH SHOPPING ASSISTANT
+==================================================
+
+User profile:
+
+Diabetic
+
+Weight Loss
+
+Fitness
+
+High Protein
+
+Vegan
+
+Vegetarian
+
+AI filters products automatically.
+
+Provides recommendations.
+
+==================================================
+PERSONALIZED RECOMMENDATIONS
+==================================================
+
+Use:
+
+Purchase History
+
+Search History
+
+Seasonal Trends
+
+Current Basket
+
+Store Promotions
+
+Generate:
+
+Cross-sell
+
+Upsell
+
+Bundles
+
+Meal Recommendations
+
+==================================================
+STORE INSIGHTS PLATFORM
+==================================================
+
+Dashboard for management.
+
+Analytics:
+
+Heatmaps
+
+Customer Paths
+
+Search Trends
+
+Dead Zones
+
+Conversion Rate
+
+Product Demand
+
+Shelf Performance
+
+Store Utilization
+
+Prediction Engine
+
+Demand Forecasting
+
+Stock Optimization
+
+==================================================
+EMPLOYEE ASSISTANT
+==================================================
+
+Employees can:
+
+Locate products
+
+Check stock
+
+View restocking tasks
+
+Scan shelves
+
+Detect misplaced products
+
+Verify planograms
+
+==================================================
+GAMIFICATION
+==================================================
+
+Reward customers.
+
+Achievements:
+
+Speed Shopper
+
+Healthy Shopper
+
+Budget Master
+
+Weekend Champion
+
+Loyal Customer
+
+==================================================
+AI FEATURES
+==================================================
+
+Gemini
+
+Vector Search
+
+RAG
+
+Product Knowledge Graph
+
+Customer Preference Engine
+
+Recommendation Engine
+
+Forecasting Models
+
+Computer Vision Models
+
+Multi-Agent AI System
+
+==================================================
+MULTI-AGENT SYSTEM
+==================================================
+
+Shopping Agent
+
+Navigation Agent
+
+Budget Agent
+
+Nutrition Agent
+
+Recommendation Agent
+
+Inventory Agent
+
+Store Assistant Agent
+
+Each agent collaborates.
+
+==================================================
+TECH STACK
+==================================================
+
+Frontend:
+
+Next.js
+
+React
+
+TailwindCSS
+
+Framer Motion
+
+Three.js
+
+React Three Fiber
+
+GSAP
+
+Shadcn UI
+
+Mapbox-style interactions
+
+Backend:
+
+FastAPI
+
+Database:
+
+PostgreSQL
+
+Redis
+
+Qdrant
+
+AI:
+
+Gemini
+
+LocateAnything
+
+YOLO
+
+OpenCV
+
+Deployment:
+
+AWS
+
+Docker
+
+Kubernetes
+
+==================================================
+UI DESIGN
+==================================================
+
+Premium futuristic design.
+
+Design inspiration:
+
+Apple Vision Pro
+
+Tesla
+
+Google Maps
+
+Nothing OS
+
+Use:
+
+Glassmorphism
+
+3D Effects
+
+Particle Systems
+
+Interactive Store Maps
+
+Animated Shelves
+
+Fluid Transitions
+
+Microinteractions
+
+Dark Theme
+
+Neon Highlights
+
+Real-time Motion
+
+Every screen should feel alive.
+
+==================================================
+OUTPUT REQUIRED
+==================================================
+
+Generate:
+
+1. Full Architecture
+2. User Journey
+3. System Design
+4. AI Design
+5. Agent Architecture
+6. Database Design
+7. API Design
+8. Frontend Design
+9. 3D Store Design
+10. AR Navigation Design
+11. Deployment Strategy
+12. Scalability Plan
+13. Production Folder Structure
+14. Complete Source Code

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NAVIGRO AI"
+version = "1.0.0"
+id = "artifacts/navigro"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19987
+
+[services.development]
+run = "pnpm --filter @workspace/navigro run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/navigro", "run", "build" ]
+publicDir = "artifacts/navigro/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19987"
+BASE_PATH = "/"
